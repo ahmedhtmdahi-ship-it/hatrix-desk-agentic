@@ -1,0 +1,80 @@
+{
+  "brand": "HATRIX Operations Desk",
+  "networks": [
+    {
+      "name": "hatrix_desk",
+      "front_man": "hatrix_desk",
+      "hocon": "./hatrix_desk.network.json",
+      "description": "Ask what HATRIX's operations desk offers, check your orders for late ones, draft an SOP, and ask Sabqa which skills a hire should prove.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "عندنا طلبات بتتأخر ومش عارفين فين. إيه اللي تقدر تعمله لنا؟",
+        "افحص الطلبات دي لحد النهارده: id,created,due,done / A-1,2026-12-01,2026-12-05,2026-12-04 / A-2,2026-12-02,2026-12-06,",
+        "اكتبلي إجراء تشغيل لاستلام طلب العميل: يتسجل في الشيت، يتراجع، يتأكد للعميل.",
+        "بعيّن منسق تشغيل، يوريني إيه في البورتفوليو بتاعه؟",
+        "ابعت عرض سعر للعميل بتاعي على الإيميل."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://ahmedhtmdahi-ship-it.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only Sabqa, after the visitor agrees, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "hatrix_desk",
+    "front_man": "hatrix_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f3a68"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "hatrix_desk",
+        "front_man": "hatrix_desk",
+        "aliases": [
+          "hatrix_desk",
+          "hatrix"
+        ],
+        "url": "hatrix_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_services",
+      "check_orders",
+      "draft_sop"
+    ]
+  }
+}

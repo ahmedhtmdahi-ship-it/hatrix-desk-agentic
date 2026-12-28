@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "hatrix_desk",
+      "front_man": "hatrix_desk",
+      "aliases": [
+        "hatrix_desk",
+        "hatrix"
+      ],
+      "url": "hatrix_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

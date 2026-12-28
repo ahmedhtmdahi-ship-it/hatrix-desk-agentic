@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HATRIX — مكتب التشغيل</title>
+  <meta name="description" content="مكتب تشغيل للشركات الناشئة والصغيرة: تشخيص، وأتمتة، ولوحات عربية. افحص طلباتك المتأخرة في المتصفح.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <h1>HATRIX <span>مكتب التشغيل</span></h1>
+    <p>لما الشغل بيتأخر ومحدش عارف الطلب واقف فين. بنبدأ بتشخيص، وبعدين نأتمت عملية واحدة أو نعمل لوحة متابعة.</p>
+  </div></header>
+  <main class="wrap">
+    <section aria-labelledby="services-title">
+      <h2 id="services-title">الخدمات</h2>
+      <p id="services-note" class="muted"></p>
+      <div id="services" class="cards"></div>
+    </section>
+    <section aria-labelledby="orders-title">
+      <h2 id="orders-title">افحص طلباتك المتأخرة</h2>
+      <p class="muted">الصق جدول فيه الأعمدة id, created, due, done (التواريخ YYYY-MM-DD، وdone فاضي لو الطلب مفتوح). الحساب بيحصل في المتصفح بتاعك ومش بيتحفظ.</p>
+      <form id="orders-form">
+        <label>الجدول<textarea name="csv" rows="6">id,created,due,done
+A-1,2026-12-01,2026-12-05,2026-12-04
+A-2,2026-12-02,2026-12-06,2026-12-09
+A-3,2026-12-10,2026-12-15,</textarea></label>
+        <label>محسوب لحد يوم<input name="as_of" type="date"></label>
+        <button type="submit">افحص</button>
+      </form>
+      <div id="orders-result" aria-live="polite"></div>
+    </section>
+    <section aria-labelledby="partner-title">
+      <h2 id="partner-title">بتعيّن حد للتشغيل أو البيانات؟</h2>
+      <p>شوف المهارات والمشاريع اللي المفروض يوريهالك في <a id="partner-link" href="https://sabqa.example/">مكتبة مجالات سابقة</a>.</p>
+    </section>
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">اسأل مكتب التشغيل</h2>
+      <p>المساعد بيقرا خدمات المكتب، ويفحص الجدول اللي تلصقه، ويكتب مسودة إجراء تشغيل، ويسأل سابقة عن المهارات لو بتعيّن حد. مابيبعتش رسايل ولا بيحجز ولا بيقول أسعار.</p>
+      <p class="assistant-note">رسايلك والجدول اللي بتلصقه بيروحوا لمزود الذكاء الاصطناعي اللي بتختاره في الإعدادات تحت، بمفتاحك إنت. شيل أسامي العملاء وأرقامهم من الجدول الأول.</p>
+      <p id="assistant-status" role="status">بنوصّل المساعد… لو الرسالة دي فضلت، يبقى المساعد ما اشتغلش. الصفحة نفسها شغالة عادي.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap muted"><p>أمثلة الجدول وهمية. الكود مفتوح المصدر (Apache-2.0).</p></footer>
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</body>
+</html>
