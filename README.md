@@ -14,6 +14,8 @@ Two agents run in the visitor's browser on the visitor's own LLM key, following 
 
 All three site actions only read. The assistant cannot send messages, book meetings, quote prices or store data.
 
+**Live:** https://hatrix-desk.pages.dev/
+
 ## Linked site: Sabqa
 
 When a visitor is hiring or training someone for operations, data or automation work, the desk asks
